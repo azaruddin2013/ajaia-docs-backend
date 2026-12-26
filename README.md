@@ -1,59 +1,250 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Ajaia Docs – Collaborative Document Editor
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A lightweight collaborative document editor inspired by Google Docs. Users can create, edit, save, and manage documents, share documents with other registered users, assign Viewer or Editor permissions, and upload or download text and Markdown attachments.
 
-## About Laravel
+## Technology Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Backend
+- PHP 8.2+
+- Laravel 12
+- MySQL
+- Laravel Sanctum API Authentication
+- RESTful APIs
+- https://github.com/azaruddin2013/ajaia-docs-backend
+### Frontend
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- TipTap Rich Text Editor
+- Axios
+- React Router
+- Lucide React Icons
+- https://github.com/azaruddin2013/ajaia-docs-frontend
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- User login and logout.
+- Create, rename, edit, and reopen documents.
+- Rich text editing:
+  - Bold
+  - Italic
+  - Underline
+  - Headings
+  - Bullet lists
+  - Numbered lists
+- Save document content in MySQL.
+- Share documents with registered users using email.
+- Assign Viewer and Editor permissions.
+- Update or remove sharing permissions.
+- Separate owned and shared documents.
+- Upload and download `.txt` and `.md` attachments.
+- Backend authorization for document and attachment operations.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Project Structure
 
-## Learning Laravel
+```text
+ajaia-docs/
+│
+├── ajaia-docs-backend/
+│   ├── app/
+│   ├── database/
+│   ├── routes/
+│   ├── storage/
+│   └── .env
+│
+└── ajaia-docs-frontend/
+    ├── src/
+    │   ├── api/
+    │   ├── components/
+    │   ├── context/
+    │   ├── pages/
+    │   └── types/
+    ├── package.json
+    └── vite.config.ts
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Requirements
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.2 or newer
+- Composer
+- npm
+- MySQL
+- Git
 
-## Laravel Sponsors
+## Backend Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. Navigate to the backend directory:
 
-### Premium Partners
+```bash
+cd ajaia-docs-backend
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2. Install dependencies:
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Create your environment file:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. Generate the application key:
 
-## Security Vulnerabilities
+```bash
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. Create a MySQL database named:
 
-## License
+```text
+ajaia_docs
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. Configure your `.env` database settings:
+
+```env
+APP_NAME="Ajaia Docs"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ajaia_docs
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Adjust the database username and password according to your environment.
+
+7. Run migrations and seed demo users:
+
+```bash
+php artisan migrate --seed
+```
+
+8. Clear configuration cache:
+
+```bash
+php artisan config:clear
+```
+
+9. Start the backend server:
+
+```bash
+php artisan serve
+```
+
+Backend URL:
+
+`http://127.0.0.1:8000`
+
+## Frontend Installation
+
+1. Open another terminal and navigate to:
+
+```bash
+cd ajaia-docs-frontend
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Start the development server:
+
+```bash
+npm run dev
+```
+
+Frontend URL:
+
+`http://localhost:5173`
+
+The frontend API configuration should point to the Laravel backend API:
+
+`http://127.0.0.1:8000/api`
+
+## Demo Credentials
+
+| Role | Email | Password |
+|---|---|---|
+| Owner | azharowner@ajaia.io | admin |
+| Editor | azhareditor@ajaia.io | admin |
+
+These are local demo credentials. Use separate secure credentials for production.
+
+## API Overview
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/login` | User login |
+| GET | `/api/user` | Get authenticated user |
+| POST | `/api/logout` | User logout |
+| GET | `/api/documents` | List owned and shared documents |
+| POST | `/api/documents` | Create document |
+| GET | `/api/documents/{id}` | Get document |
+| PUT | `/api/documents/{id}` | Update document |
+| DELETE | `/api/documents/{id}` | Delete document |
+| GET | `/api/documents/{id}/shares` | List shared users |
+| POST | `/api/documents/{id}/shares` | Share document |
+| PUT | `/api/documents/{id}/shares/{share}` | Update permission |
+| DELETE | `/api/documents/{id}/shares/{share}` | Remove access |
+| GET | `/api/documents/{id}/attachments` | List attachments |
+| POST | `/api/documents/{id}/attachments` | Upload attachment |
+| GET | `/api/documents/{id}/attachments/{attachment}/download` | Download attachment |
+| DELETE | `/api/documents/{id}/attachments/{attachment}` | Delete attachment |
+
+All document and attachment endpoints require authentication using a Sanctum Bearer token.
+
+## Permission System
+
+**Owner**
+- Create and manage owned documents.
+- Edit document content.
+- Share documents.
+- Change permissions.
+- Remove shared users.
+
+**Editor**
+- View shared documents.
+- Edit and save document content.
+- Manage attachments where permitted by the backend.
+
+**Viewer**
+- View shared documents.
+- Cannot edit document content.
+- Cannot upload or delete attachments.
+
+
+
+## Deployment Notes
+
+For production deployment:
+
+1. Deploy the Laravel backend to a PHP-compatible hosting environment.
+2. Configure production MySQL credentials.
+3. Set `APP_ENV=production` and `APP_DEBUG=false`.
+4. Configure the frontend API base URL to the deployed backend.
+5. Build the React frontend:
+
+```bash
+npm run build
+```
+
+6. Deploy the generated `dist` directory to a static hosting provider.
+7. Configure Laravel CORS to allow the deployed frontend domain.
+8. Ensure private attachment storage is persistent and accessible only through authorized download endpoints.
+9. Use HTTPS and secure production credentials.
+
+## Author
+
+Full Stack Developer
+
+**Project:** Ajaia Collaborative Document Editor Mohammed azaruddin
