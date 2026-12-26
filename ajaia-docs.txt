@@ -1,0 +1,51 @@
+
+19:40 started
+composer create-project laravel/laravel ajaia-docs "^12.0"
+
+composer create-project laravel/laravel ajaia-docs "^12.0"
+
+ajaia-docs-backend 
+
+
+CREATE DATABASE ajaia_docs
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+table
+php artisan make:migration create_documents_table
+php artisan make:migration create_document_shares_table
+php artisan make:migration create_document_attachments_table
+
+model creation - 
+php artisan make:model Document
+php artisan make:model DocumentShare
+php artisan make:model DocumentAttachment
+
+
+created new demo seeder 
+create seeder => php artisan make:seeder DemoUserSeeder
+generate => php artisan db:seed --class=DemoUserSeeder
+
+
+user - 
+document owner - azharowner@ajaia.io 
+password : admin
+
+document editor - azhareditor@ajaia.io
+password - admin
+
+
+create document controller api files - 
+
+php artisan make:controller Api/DocumentController
+php artisan make:controller Api/DocumentShareController
+php artisan make:controller Api/DocumentAttachmentController
+
+
+php artisan install:api
+
+php artisan make:controller Api/AuthController
+
+after check api of documents, shared move to 
+php artisan storage:link
+
